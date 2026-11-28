@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sudoku Challenge</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #edf2f7;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #1e3a5f;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #64748b;
+        }
+
+        .game {
+            background: white;
+            max-width: 520px;
+            margin: 20px auto;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #0002;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin: 20px auto;
+        }
+
+        td {
+            border: 1px solid #94a3b8;
+            padding: 0;
+        }
+
+        tr:nth-child(3) td,
+        tr:nth-child(6) td {
+            border-bottom: 3px solid #1e3a5f;
+        }
+
+        td:nth-child(3),
+        td:nth-child(6) {
+            border-right: 3px solid #1e3a5f;
+        }
+
+        input {
+            width: 38px;
+            height: 38px;
+            border: none;
+            text-align: center;
+            font-size: 19px;
+            background: white;
+            outline: none;
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        input:focus {
+            background: #dbeafe;
+        }
+
+        input:disabled {
+            background: #dbeafe;
+            color: #1e3a5f;
+            opacity: 1;
+        }
+
+        .correct {
+            background: #bbf7d0;
+            color: #166534;
+        }
+
+        .wrong {
+            background: #fecaca;
+            color: #991b1b;
+        }
+
+        .buttons {
+            margin: 15px;
+        }
+
+        button {
+            border: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        .check {
+            background: #2563eb;
+            color: white;
+        }
+
+        .reset {
+            background: #64748b;
+            color: white;
+        }
+
+        .message {
+            background: #eff6ff;
+            padding: 12px;
+            border-radius: 8px;
+            color: #1e40af;
+            font-weight: bold;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .stat {
+            background: #f1f5f9;
+            padding: 10px;
+            border-radius: 8px;
+            min-width: 90px;
+        }
+
+        .legend {
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.8;
+        }
+
+        @media(max-width: 430px) {
+            input {
+                width: 31px;
+                height: 34px;
+                font-size: 16px;
+            }
+
+            .game {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Sudoku Challenge</h1>
+
+    <p class="subtitle">
+        Complete the puzzle and test your skills!
+    </p>
+
+    <div class="game">
+
+        <div class="stats">
+
+            <div class="stat">
+                <b>Correct</b>
+                <div>{{ correct }}</div>
+            </div>
+
+            <div class="stat">
+                <b>Incorrect</b>
+                <div>{{ wrong }}</div>
+            </div>
+
+            <div class="stat">
+                <b>Remaining</b>
+                <div>{{ empty }}</div>
+            </div>
+
+        </div>
+
+        <form method="POST">
+
+            <table>
+
+                {% for r in range(9) %}
+                <tr>
+
+                    {% for c in range(9) %}
+                    <td>
+
+                        <input
+                            type="text"
+                            inputmode="numeric"
+                            maxlength="1"
+                            name="cell_{{ r }}_{{ c }}"
+                            value="{{ entries[r][c] }}"
+                            class="{{ results[r][c] }}"
+                            {% if puzzle[r][c] != 0 %}
+                                disabled
+                            {% endif %}
+                            {% if puzzle[r][c] == 0 %}
+                                pattern="[1-9]"
+                            {% endif %}
+                        >
+
+                    </td>
+                    {% endfor %}
+
+                </tr>
+                {% endfor %}
+
+            </table>
+
+            <div class="buttons">
+
+                <button class="check" type="submit">
+                    Check Answers
+                </button>
+
+                <button class="reset"
+                        type="button"
+                        onclick="window.location.href='/'">
+                    Reset Game
+                </button>
+
+            </div>
+
+        </form>
+
+        <div class="message {% if completed %}success{% endif %}">
+            {{ message }}
+        </div>
+
+        <div class="legend">
+            <b>Color guide:</b><br>
+            Blue = Original numbers |
+            Green = Correct |
+            Red = Incorrect
+        </div>
+
+    </div>
+
+</body>
+</html>
